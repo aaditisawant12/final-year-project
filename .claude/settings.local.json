@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm uninstall openai @google-ai/generativelanguage)",
+      "Bash(taskkill //F //IM node.exe)"
+    ]
+  }
+}

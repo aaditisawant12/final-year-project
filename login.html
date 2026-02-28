@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RumorSense AI – Login</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="css/login.css" />
   </head>
@@ -17,37 +20,35 @@
     <!-- SIGNUP SCREEN -->
     <div id="signupScreen" class="screen active w-full max-w-md card">
       <h2 class="title">Create Account</h2>
+      <span class="card-brand">RumorSense AI</span>
 
-      <input id="suUser" class="input" placeholder="Username" />
-      <input id="suPass" class="input" type="password" placeholder="Password" />
+      <input id="suUser" class="input" placeholder="Username (3–20 chars)" />
+      <input id="suPass" class="input" type="password" placeholder="Password (min 6 chars)" />
 
       <p id="suMsg" class="error-text"></p>
 
-      <button onclick="signup()" class="btn">Sign Up</button>
+      <button onclick="signup()" class="btn">Create Account</button>
       <p class="switch-text">
         Already have an account?
-        <span class="switch-link" onclick="switchScreen('login')">
-          Login
-        </span>
+        <span class="switch-link" onclick="switchScreen('login')">Sign in</span>
       </p>
     </div>
 
     <!-- LOGIN SCREEN -->
     <div id="loginScreen" class="screen w-full max-w-md card">
-      <h2 class="title">Login</h2>
+      <h2 class="title">Welcome Back</h2>
+      <span class="card-brand">RumorSense AI</span>
 
       <input id="lgUser" class="input" placeholder="Username" />
       <input id="lgPass" class="input" type="password" placeholder="Password" />
 
       <p id="lgMsg" class="error-text"></p>
 
-      <button onclick="login()" class="btn">Login</button>
+      <button onclick="login()" class="btn">Sign In</button>
 
       <p class="switch-text">
         New here?
-        <span class="switch-link" onclick="switchScreen('signup')">
-          Create Account
-        </span>
+        <span class="switch-link" onclick="switchScreen('signup')">Create account</span>
       </p>
     </div>
 

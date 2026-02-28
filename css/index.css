@@ -1,25 +1,360 @@
-/* --------------------------------------------------
-   GLOBAL THEME (Pink + Cream Premium UI)
--------------------------------------------------- */
+/* ============================================================
+   RUMORSENSE AI — Main Stylesheet
+   Theme: Professional Modern Pink
+   Font: Plus Jakarta Sans
+============================================================ */
+
+/* ─── Design Tokens ────────────────────────────────────────── */
+:root {
+  --brand:       #B5006E;
+  --brand-dark:  #8C0055;
+  --brand-mid:   #D63C84;
+  --brand-light: #F472B6;
+  --brand-pale:  #FDF0F7;
+  --brand-faint: #FCE7F3;
+
+  --surface:     #FFFFFF;
+  --bg:          #FDF2F8;
+  --border:      rgba(181, 0, 110, 0.14);
+  --border-soft: rgba(181, 0, 110, 0.08);
+
+  --text-1:  #1A1A2E;
+  --text-2:  #5B2A48;
+  --text-3:  #9B6080;
+
+  --shadow-sm:  0 1px 4px rgba(181, 0, 110, 0.07), 0 2px 12px rgba(0,0,0,0.04);
+  --shadow-md:  0 4px 16px rgba(181, 0, 110, 0.10), 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-lg:  0 8px 32px rgba(181, 0, 110, 0.14), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-glow:0 0 0 3px rgba(181, 0, 110, 0.15);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
-  background: #FFF8F5; /* Cream white */
-  color: #333;
-  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--brand-faint); }
+::-webkit-scrollbar-thumb { background: var(--brand-light); border-radius: 99px; }
+
+/* ─── Navbar ───────────────────────────────────────────────── */
+nav {
+  background: rgba(181, 0, 110, 0.96) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.10) !important;
+  box-shadow: 0 2px 20px rgba(140, 0, 85, 0.30) !important;
 }
 
-/* --------------------------------------------------
-   PAGE TRANSITIONS (Smooth Fade & Slide)
--------------------------------------------------- */
+nav h1 {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff !important;
+}
+
+nav ul li, .nav-link, .nav-user {
+  color: rgba(255,255,255,0.88) !important;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: color 0.2s;
+}
+
+nav ul li:hover, .nav-link:hover {
+  color: #fff !important;
+  transform: none;
+}
+
+/* Logout button in nav */
+nav button {
+  background: rgba(255,255,255,0.12) !important;
+  border: 1px solid rgba(255,255,255,0.22) !important;
+  color: #fff !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 5px 14px;
+  transition: background 0.2s;
+}
+
+nav button:hover {
+  background: rgba(255,255,255,0.22) !important;
+}
+
+/* ─── Hero Section ─────────────────────────────────────────── */
+#home {
+  position: relative;
+}
+
+#home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 10%, rgba(246, 132, 196, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(181, 0, 110, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ─── Language Select ─────────────────────────────────────── */
+#langSelect {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.82rem;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B5006E' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+
+#langSelect:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ─── Inputs / Textarea ────────────────────────────────────── */
+textarea, input[type="text"], input[type="password"] {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-1);
+  padding: 12px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+  width: 100%;
+}
+
+textarea:focus, input[type="text"]:focus, input[type="password"]:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ─── Detect Button ────────────────────────────────────────── */
+.btn-ai {
+  display: block;
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 13px 24px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(181, 0, 110, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.btn-ai::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.btn-ai:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(181, 0, 110, 0.40);
+  filter: brightness(1.06);
+}
+
+.btn-ai:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(181, 0, 110, 0.30);
+}
+
+/* ─── Result Box ──────────────────────────────────────────── */
+#result-box {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-md);
+}
+
+#result-box h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  letter-spacing: -0.01em;
+}
+
+#badge span {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.01em;
+}
+
+#rumor-type, #reason {
+  font-size: 0.875rem;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+/* ─── Credibility Score Gauge ──────────────────────────────── */
+#score-section {
+  background: var(--brand-faint);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+#score-section .label-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+#score-bar {
+  width: 0%;
+  border-radius: 99px;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Section Headings ─────────────────────────────────────── */
+section h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ─── News Section ─────────────────────────────────────────── */
+#news {
+  background: #fff;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* News cards — override Tailwind defaults */
+#news-grid > div {
+  background: #fff;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+#news-grid > div:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  border-color: var(--border);
+}
+
+/* Source badge */
+#news-grid .source-badge {
+  background: var(--brand-faint);
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.72rem;
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+
+/* ─── AI Info Section ──────────────────────────────────────── */
+#ai {
+  background: linear-gradient(160deg, var(--brand-faint) 0%, #fff 50%, var(--brand-faint) 100%);
+}
+
+.ai-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.ai-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── History Section ──────────────────────────────────────── */
+#history {
+  background: var(--brand-faint);
+  border-top: 1px solid var(--border-soft);
+}
+
+#history-stats > div {
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+#history-stats > div:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+#history-list > div {
+  background: #fff;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+#history-list > div:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border);
+}
+
+/* Refresh / clear buttons */
+#history-refresh {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-radius: 99px;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ─── About Section ────────────────────────────────────────── */
+#about {
+  background: linear-gradient(135deg, var(--brand-faint) 0%, #fff 100%);
+}
+
+/* ─── Page Transitions ─────────────────────────────────────── */
 .page {
   display: none;
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transform: translateY(16px);
+  transition: opacity 0.38s ease, transform 0.38s ease;
 }
 
 .active {
@@ -28,159 +363,54 @@ html {
   transform: translateY(0);
 }
 
-/* --------------------------------------------------
-   NAVBAR (Deep Pink Transparent Glass)
--------------------------------------------------- */
-nav {
-  background: #B20059 !important; 
-  border-bottom: 3px solid #EFA5C3;
-  box-shadow: 0 4px 15px rgba(178, 0, 89, 0.25);
+/* ─── Decorative bubbles ───────────────────────────────────── */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.6;
+  filter: blur(1px);
 }
 
-nav ul li {
-  transition: 0.3s;
-  color: #FFE5EF;
-  font-weight: 500;
+.bubble-pink  { background: rgba(244, 114, 182, 0.55); }
+.bubble-dark  { background: rgba(181, 0, 110, 0.45); }
+
+.scroll-glow {
+  transition: filter 0.25s, transform 0.25s;
+}
+.scroll-glow:hover {
+  filter: drop-shadow(0 0 12px rgba(181, 0, 110, 0.28));
+  transform: scale(1.02);
 }
 
-nav ul li:hover {
-  color: #FFD4E6;
-  transform: translateY(-2px);
-}
-
-/* --------------------------------------------------
-   AI CARDS (Cream + Soft Pink)
--------------------------------------------------- */
-.ai-card {
-  background: #FFF3F8;
-  border: 1px solid #EFA5C3;
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: 0 5px 25px rgba(178, 0, 89, 0.15);
-  transition: 0.3s ease-in-out;
-}
-
-.ai-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 35px rgba(178, 0, 89, 0.25);
-}
-
-/* --------------------------------------------------
-   BUTTONS (Pink to Magenta Gradient)
--------------------------------------------------- */
-.btn-ai {
-  background: linear-gradient(135deg, #B20059, #D63C84);
-  color: white;
-  border-radius: 8px;
-  padding: 12px 20px;
-  font-weight: 600;
-  width: 100%;
-  transition: 0.25s ease-in-out;
-  box-shadow: 0 4px 12px rgba(214, 60, 132, 0.4);
-}
-
-.btn-ai:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 15px #D63C84;
-  filter: brightness(1.12);
-}
-
-/* --------------------------------------------------
-   INPUTS / TEXTAREA (Cream Pink UI)
--------------------------------------------------- */
-textarea,
-input {
-  background: #FFF8F5;
-  border: 1px solid #EFA5C3;
-  border-radius: 10px;
-  color: #333;
-  padding: 10px;
-  transition: 0.25s;
-  resize: none;
-}
-
-textarea:focus,
-input:focus {
-  border: 1px solid #B20059;
-  box-shadow: 0 0 8px #EFA5C3;
-  outline: none;
-}
-
-/* --------------------------------------------------
-   LOADER (Pink Pulse Animation)
--------------------------------------------------- */
+/* ─── Loader ───────────────────────────────────────────────── */
 #loader {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #FFF8F5;
+  inset: 0;
+  background: var(--bg);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 16px;
   z-index: 99999;
 }
 
 .pulse {
-  width: 70px;
-  height: 70px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: radial-gradient(circle, #D63C84, #B20059);
-  animation: pulse 1.3s infinite ease-in-out alternate;
-  box-shadow: 0 0 25px #D63C84;
+  border: 3px solid var(--brand-faint);
+  border-top-color: var(--brand);
+  animation: spin 0.85s linear infinite;
 }
 
-@keyframes pulse {
-  from {
-    transform: scale(0.9);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(1.1);
-    opacity: 1;
-  }
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
-/* --------------------------------------------------
-   SMALL HOVER GLOW EFFECT
--------------------------------------------------- */
-.scroll-glow {
-  transition: 0.3s ease-in-out;
-}
-
-.scroll-glow:hover {
-  filter: drop-shadow(0 0 10px rgba(178, 0, 89, 0.3));
-  transform: scale(1.02);
-}
-
-/* --------------------------------------------------
-   IMAGE DECORATION CIRCLES (Soft Pink Bubbles)
--------------------------------------------------- */
-.bubble {
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.75;
-  filter: blur(2px);
-}
-
-.bubble-pink {
-  background: #FFB8D8;
-}
-
-.bubble-dark {
-  background: #B20059;
-}
-
-/* --------------------------------------------------
-   RESPONSIVE FIXES
--------------------------------------------------- */
+/* ─── Responsive ───────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .btn-ai {
-    width: 100%;
-  }
-
-  nav ul {
-    gap: 12px;
-  }
+  .btn-ai { width: 100%; }
+  nav ul  { gap: 10px; flex-wrap: wrap; }
+  nav ul li { font-size: 0.8rem; }
 }

@@ -1,0 +1,74 @@
+[
+  {
+    "text": "maharashtra is not in india",
+    "isRumor": true,
+    "confidence": "High",
+    "credibilityScore": 5,
+    "reason": "Maharashtra is a prominent state located in the western peninsular region of India, making the claim factually incorrect.",
+    "language": "English",
+    "analyzedAt": "2026-02-28T10:05:26.375Z"
+  },
+  {
+    "text": "trump is not from USA",
+    "isRumor": true,
+    "confidence": "High",
+    "credibilityScore": 5,
+    "reason": "Donald Trump was born in Queens, New York, USA, a fact that is widely documented and verifiable through public records and numerous news reports.",
+    "language": "English",
+    "analyzedAt": "2026-02-28T10:05:07.077Z"
+  },
+  {
+    "text": "ajit pawar is alive",
+    "isRumor": false,
+    "confidence": "High",
+    "credibilityScore": 90,
+    "reason": "Ajit Pawar is a prominent Indian politician who is publicly known to be alive and active as of the current date; there are no credible reports of his death.",
+    "language": "English",
+    "analyzedAt": "2026-02-28T10:03:56.164Z"
+  },
+  {
+    "text": "Lance Armstrong Was Doping",
+    "isRumor": false,
+    "confidence": "High",
+    "credibilityScore": 95,
+    "reason": "Lance Armstrong's doping was extensively documented, investigated, and he publicly admitted to it, making it a well-established fact, not a rumor.",
+    "language": "English",
+    "analyzedAt": "2026-02-28T10:03:27.175Z"
+  },
+  {
+    "text": "Israel Attacks Iran LIVE Updates: \"Take Over Your Government\": Trump As US-Israel Launches Strikes On Iran",
+    "isRumor": false,
+    "confidence": "Low",
+    "credibilityScore": 45,
+    "reason": "The text describes a major geopolitical event involving the US, Israel, and Iran, and a statement by Donald Trump, allegedly occurring in 2025 or 2026. As a fact-checker with a training data cutoff before 2025, I cannot confirm or deny these specific recent events. Following strict instructions, I must default to not marking it as a rumor with low confidence when unable to confirm or deny claims about recent events.",
+    "language": "English",
+    "analyzedAt": "2026-02-28T10:02:34.567Z"
+  },
+  {
+    "text": "rohan vichare working in godrej consumer products",
+    "isRumor": false,
+    "confidence": "Low",
+    "credibilityScore": 50,
+    "reason": "This is a statement about an individual's employment, which cannot be verified or debunked with publicly available information. It is not inherently false or misleading.",
+    "language": "English",
+    "analyzedAt": "2026-02-28T10:02:02.430Z"
+  },
+  {
+    "text": "ajit pawar dead",
+    "isRumor": false,
+    "confidence": "Low",
+    "credibilityScore": 50,
+    "reason": "As a large language model, I do not have access to real-time information beyond my training data cutoff. Therefore, I cannot confirm or deny a recent event such as the death of a public figure like Ajit Pawar, and must default to 'not a rumor' with low confidence as per instructions.",
+    "language": "English",
+    "analyzedAt": "2026-02-28T10:01:42.685Z"
+  },
+  {
+    "text": "ajit pawar dead in 2026",
+    "isRumor": false,
+    "confidence": "Low",
+    "credibilityScore": 50,
+    "reason": "The claim refers to the death of a public figure in 2026, which cannot be confirmed or denied based on available training data up to the current date.",
+    "language": "English",
+    "analyzedAt": "2026-02-28T10:01:23.124Z"
+  }
+]

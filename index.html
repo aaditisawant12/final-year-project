@@ -5,14 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RumorSense AI – Rumor Detection System</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="css/index.css" />
-
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-    </style>
   </head>
 
   <body class="bg-pink-50 text-gray-800">
@@ -24,12 +21,18 @@
 
     <!-- NAVBAR -->
     <nav class="bg-white/70 backdrop-blur-md p-4 flex justify-between items-center sticky top-0 z-50 shadow">
-      <h1 class="text-2xl font-bold text-pink-100">RumorSense AI</h1>
+      <h1 class="text-xl font-extrabold tracking-tight" style="color:#fff">🛡️ RumorSense AI</h1>
 
-      <ul class="flex gap-6 font-medium text-pink-700">
-        <li class="cursor-pointer hover:text-pink-900" onclick="document.getElementById('home').scrollIntoView()">Home</li>
-        <li class="cursor-pointer hover:text-pink-900" onclick="document.getElementById('ai').scrollIntoView()">AI Info</li>
-        <li class="cursor-pointer hover:text-pink-900" onclick="document.getElementById('about').scrollIntoView()">About Me</li>
+      <ul class="flex gap-5 font-medium items-center">
+        <li class="cursor-pointer nav-link" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</li>
+        <li class="cursor-pointer nav-link" onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})">Latest News</li>
+        <li class="cursor-pointer nav-link" onclick="document.getElementById('ai').scrollIntoView({behavior:'smooth'})">AI Info</li>
+        <li class="cursor-pointer nav-link" onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'})">History</li>
+        <li class="cursor-pointer nav-link" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</li>
+        <li class="nav-user text-sm font-semibold">👤 <span id="nav-username"></span></li>
+        <li>
+          <button onclick="logout()">Logout</button>
+        </li>
       </ul>
     </nav>
 
@@ -40,35 +43,59 @@
 
 
       <div class="flex-1">
-        <h1 class="text-5xl font-bold text-pink-800 leading-tight">
-          Welcome to <br />
-          <span class="text-pink-600">RumorSense AI</span>
+        <p class="text-xs font-bold tracking-widest uppercase mb-3" style="color:var(--brand,#B5006E)">AI-Powered Fact Checker</p>
+        <h1 class="text-5xl font-extrabold leading-tight" style="color:#1A1A2E;letter-spacing:-0.03em">
+          Detect Rumors<br />
+          <span style="background:linear-gradient(135deg,#B5006E,#D63C84);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">with Confidence</span>
         </h1>
 
-        <p class="mt-4 text-lg text-gray-700">
-          Identify misinformation, false claims, and rumors using intelligent AI analysis.
-          Stay informed. Stay safe.
+        <p class="mt-4 text-base" style="color:#5B2A48;line-height:1.75">
+          Paste any news, message, or claim below. Our AI will tell you<br class="hidden md:block"/>
+          if it's real or misinformation — in seconds.
         </p>
+
+        <!-- LANGUAGE SELECTOR -->
+        <div class="mt-6 flex items-center gap-3">
+          <label for="langSelect" class="text-sm font-semibold" style="color:var(--brand,#B5006E)">🌐 Language:</label>
+          <select id="langSelect">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi (हिन्दी)</option>
+            <option value="Marathi">Marathi (मराठी)</option>
+          </select>
+        </div>
 
         <!-- TEXT AREA -->
         <textarea
           id="textInput"
-          class="mt-6 w-full p-4 rounded-lg shadow bg-white border-2 border-pink-300 text-gray-900"
+          class="mt-3"
           rows="5"
-          placeholder="Paste text here to analyze rumors..."
+          placeholder="Paste a news headline, WhatsApp forward, or any claim here…"
         ></textarea>
 
         <!-- BUTTON -->
-        <button onclick="detectRumor()" class="btn-ai mt-4 px-6">
-          Detect Rumor
+        <button onclick="detectRumor()" class="btn-ai mt-4">
+          🔍 Analyze Now
         </button>
 
         <!-- RESULT -->
-        <div id="result-box" class="mt-6 hidden">
-          <h3 class="text-xl font-semibold text-pink-800">AI Analysis Result</h3>
+        <div id="result-box" class="mt-5 hidden">
+          <h3 class="text-base font-bold mb-2" style="color:#8C0055;letter-spacing:-0.01em">AI Analysis Result</h3>
           <div id="badge" class="mt-2"></div>
-          <p id="rumor-type" class="mt-3 text-lg"></p>
-          <p id="reason" class="mt-2"></p>
+          <p id="rumor-type" class="mt-2 text-sm"></p>
+
+          <!-- CREDIBILITY SCORE GAUGE -->
+          <div id="score-section" class="mt-3 hidden">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:#8C0055">Credibility Score</span>
+              <span id="score-value" class="text-sm font-extrabold" style="color:#B5006E"></span>
+            </div>
+            <div class="w-full rounded-full overflow-hidden" style="background:#FCE7F3;height:10px">
+              <div id="score-bar" style="width:0%;height:10px;border-radius:99px"></div>
+            </div>
+            <p id="score-label" class="text-xs mt-1.5" style="color:#9B6080"></p>
+          </div>
+
+          <p id="reason" class="mt-3"></p>
         </div>
       </div>
 
@@ -83,6 +110,37 @@
 
         <div class="absolute w-14 h-14 rounded-full bg-pink-500 bottom-6 right-10 opacity-80"></div>
         <div class="absolute w-10 h-10 rounded-full bg-pink-300 top-4 left-8 opacity-75"></div>
+      </div>
+    </section>
+
+    <!-- LATEST NEWS SECTION -->
+    <section id="news" class="py-16 px-6 bg-white">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-xs font-bold tracking-widest uppercase mb-1" style="color:#B5006E">Live RSS Feed</p>
+            <h2 class="text-3xl font-extrabold" style="color:#1A1A2E;letter-spacing:-0.02em">📰 Latest News</h2>
+          </div>
+          <button onclick="loadNews()" id="news-refresh"
+            class="text-sm font-semibold border px-4 py-1.5 rounded-full transition"
+            style="color:#B5006E;border-color:rgba(181,0,110,0.3)">
+            ↻ Refresh
+          </button>
+        </div>
+        <p class="mb-8 text-sm" style="color:#9B6080">Click <strong style="color:#B5006E">Analyze</strong> on any card to instantly fact-check it.</p>
+
+        <!-- News grid — filled by JS -->
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Skeleton loaders shown while fetching -->
+          <div class="news-skeleton animate-pulse bg-pink-50 rounded-xl h-40 border border-pink-100"></div>
+          <div class="news-skeleton animate-pulse bg-pink-50 rounded-xl h-40 border border-pink-100"></div>
+          <div class="news-skeleton animate-pulse bg-pink-50 rounded-xl h-40 border border-pink-100"></div>
+          <div class="news-skeleton animate-pulse bg-pink-50 rounded-xl h-40 border border-pink-100"></div>
+          <div class="news-skeleton animate-pulse bg-pink-50 rounded-xl h-40 border border-pink-100"></div>
+          <div class="news-skeleton animate-pulse bg-pink-50 rounded-xl h-40 border border-pink-100"></div>
+        </div>
+
       </div>
     </section>
 
@@ -102,45 +160,97 @@
 
         <!-- TEXT -->
         <div class="flex-1">
-          <h2 class="text-4xl font-bold text-pink-800">How RumorSense AI Works</h2>
+          <p class="text-xs font-bold tracking-widest uppercase mb-2" style="color:#B5006E">Powered by Gemini 2.5</p>
+          <h2 class="text-4xl font-extrabold" style="color:#1A1A2E;letter-spacing:-0.02em">How RumorSense AI Works</h2>
 
-          <p class="mt-4 text-lg text-gray-700">
-            RumorSense AI uses natural language processing to detect:
+          <p class="mt-4 text-base" style="color:#5B2A48;line-height:1.75">
+            Our AI fact-checker uses natural language processing to detect:
           </p>
 
-          <ul class="list-disc mt-4 pl-6 space-y-2 text-gray-700 text-lg">
-            <li>🛑 Fake News — completely false information</li>
-            <li>⚠ Unverified Claims — no proof or confirmation</li>
-            <li>📢 Exaggerated Statements — stretched truth</li>
-            <li>🤥 Misinformation — incorrect facts</li>
-            <li>🔥 Viral Rumors — widely spread claims without evidence</li>
+          <ul class="mt-4 space-y-3 text-base" style="color:#5B2A48">
+            <li class="flex items-start gap-2"><span>🛑</span><span><strong>Fake News</strong> — completely false information</span></li>
+            <li class="flex items-start gap-2"><span>⚠️</span><span><strong>Unverified Claims</strong> — no proof or confirmation</span></li>
+            <li class="flex items-start gap-2"><span>📢</span><span><strong>Exaggerated Statements</strong> — stretched truth</span></li>
+            <li class="flex items-start gap-2"><span>🤥</span><span><strong>Misinformation</strong> — incorrect or misleading facts</span></li>
+            <li class="flex items-start gap-2"><span>🔥</span><span><strong>Viral Rumors</strong> — widely spread claims without evidence</span></li>
           </ul>
 
-          <p class="mt-5 text-lg text-gray-700">
-            AI evaluates credibility using logic patterns, emotional tone, context clues,
-            factual structure, and linguistic signatures.
+          <p class="mt-5 text-sm" style="color:#9B6080;line-height:1.75">
+            Our AI evaluates credibility using logic patterns, emotional tone, context clues,
+            factual structure, and linguistic signatures — then gives you a <strong>Credibility Score</strong>.
           </p>
         </div>
       </div>
     </section>
 
+    <!-- HISTORY / DASHBOARD SECTION -->
+    <section id="history" class="py-16 px-6 bg-pink-50">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-xs font-bold tracking-widest uppercase mb-1" style="color:#B5006E">Personal Dashboard</p>
+            <h2 class="text-3xl font-extrabold" style="color:#1A1A2E;letter-spacing:-0.02em">📋 Analysis History</h2>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="loadHistory()" id="history-refresh"
+              class="text-sm font-semibold border px-3 py-1.5 rounded-full transition"
+              style="color:#B5006E;border-color:rgba(181,0,110,0.3)">
+              ↻ Refresh
+            </button>
+            <button onclick="clearHistory()"
+              class="text-sm font-semibold border px-3 py-1.5 rounded-full transition"
+              style="color:#DC2626;border-color:rgba(220,38,38,0.3)">
+              🗑 Clear
+            </button>
+          </div>
+        </div>
+        <p class="mb-6 text-sm" style="color:#9B6080">Your last 50 analyses — automatically saved after each detection.</p>
+
+        <!-- Stats bar -->
+        <div id="history-stats" class="grid grid-cols-3 gap-4 mb-6 hidden">
+          <div class="bg-white rounded-xl p-4 text-center shadow-sm border border-pink-100">
+            <p class="text-2xl font-bold text-pink-700" id="stat-total">0</p>
+            <p class="text-xs text-gray-500 mt-1">Total Analyzed</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 text-center shadow-sm border border-red-100">
+            <p class="text-2xl font-bold text-red-500" id="stat-rumors">0</p>
+            <p class="text-xs text-gray-500 mt-1">Rumors Found</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 text-center shadow-sm border border-green-100">
+            <p class="text-2xl font-bold text-green-600" id="stat-real">0</p>
+            <p class="text-xs text-gray-500 mt-1">Real News</p>
+          </div>
+        </div>
+
+        <!-- History list -->
+        <div id="history-list">
+          <p class="text-gray-400 text-center py-8">No analyses yet. Detect a rumor to see history here.</p>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ABOUT ME SECTION -->
-    <section id="about" class="py-24 px-6 bg-pink-50">
+    <section id="about" class="py-24 px-6" style="background:linear-gradient(135deg,#FDF0F7 0%,#fff 100%)">
       <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-14">
 
-        <img src="https://cdn-icons-png.flaticon.com/512/11606/11606981.png
-"
-             class="w-56 rounded-full shadow-xl">
+        <div class="relative flex-shrink-0">
+          <div class="w-52 h-52 rounded-full" style="background:linear-gradient(135deg,#FCE7F3,#F9A8D4)"></div>
+          <img src="https://cdn-icons-png.flaticon.com/512/11606/11606981.png"
+               class="absolute inset-0 w-52 h-52 rounded-full object-cover"
+               style="box-shadow:0 8px 32px rgba(181,0,110,0.20)">
+        </div>
 
         <div>
-     <h2 class="text-4xl font-bold text-pink-800">Aaditi Sawant</h2>
-<p class="text-gray-600 font-medium">B.Sc IT Student</p>
+          <p class="text-xs font-bold tracking-widest uppercase mb-2" style="color:#B5006E">About the Creator</p>
+          <h2 class="text-4xl font-extrabold" style="color:#1A1A2E;letter-spacing:-0.02em">Aaditi Sawant</h2>
+          <p class="mt-1 text-sm font-semibold" style="color:#B5006E">B.Sc IT Student</p>
 
-<p class="mt-4 text-lg text-gray-700 leading-8">
-  Bscit student with a strong interest in AI and modern technology. 
-  RumorSense AI is my project built to help people identify misinformation easily.
-</p>
-
+          <p class="mt-5 text-base" style="color:#5B2A48;line-height:1.8">
+            Passionate about AI and modern technology, I built RumorSense AI to help
+            everyday people quickly identify misinformation and false news in a world
+            overflowing with unverified content.
           </p>
         </div>
 
