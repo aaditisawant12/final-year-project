@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RumorSense AI – Login</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+
+  <body class="flex justify-center items-center min-h-screen">
+
+    <!-- Loader -->
+    <div id="loader"><div class="pulse"></div></div>
+
+    <!-- SIGNUP SCREEN -->
+    <div id="signupScreen" class="screen active w-full max-w-md card">
+      <h2 class="title">Create Account</h2>
+
+      <input id="suUser" class="input" placeholder="Username" />
+      <input id="suPass" class="input" type="password" placeholder="Password" />
+
+      <p id="suMsg" class="error-text"></p>
+
+      <button onclick="signup()" class="btn">Sign Up</button>
+      <p class="switch-text">
+        Already have an account?
+        <span class="switch-link" onclick="switchScreen('login')">
+          Login
+        </span>
+      </p>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="screen w-full max-w-md card">
+      <h2 class="title">Login</h2>
+
+      <input id="lgUser" class="input" placeholder="Username" />
+      <input id="lgPass" class="input" type="password" placeholder="Password" />
+
+      <p id="lgMsg" class="error-text"></p>
+
+      <button onclick="login()" class="btn">Login</button>
+
+      <p class="switch-text">
+        New here?
+        <span class="switch-link" onclick="switchScreen('signup')">
+          Create Account
+        </span>
+      </p>
+    </div>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+/* ===========================
+   GLOBAL THEME
+=========================== */
+body {
+  background: #FFF4F8; /* soft cream pink */
+  font-family: 'Poppins', sans-serif;
+  color: #5A0035;
+  overflow: hidden;
+}
+
+/* ===========================
+   CARD STYLE
+=========================== */
+.card {
+  background: #FFE7F0;
+  border: 1px solid #ffb3d3;
+  border-radius: 18px;
+  padding: 35px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(178, 0, 89, 0.18);
+  transform: translateY(25px);
+  transition: all 0.45s ease;
+}
+
+.card:hover {
+  transform: translateY(15px);
+  box-shadow: 0 12px 35px rgba(178, 0, 89, 0.28);
+}
+
+/* ===========================
+   TITLES
+=========================== */
+.title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #B20059, #D63C84);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+/* ===========================
+   INPUT FIELDS
+=========================== */
+.input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #ffb3d3;
+  background: #FFF9FC;
+  color: #5A0035;
+  transition: 0.3s;
+}
+
+.input:focus {
+  border-color: #B20059;
+  box-shadow: 0 0 8px #ffb3d3;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #B20059, #D63C84);
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 14px rgba(214, 60, 132, 0.7);
+}
+
+/* ===========================
+   TEXT + LINKS
+=========================== */
+.switch-text {
+  margin-top: 18px;
+  color: #7a4c66;
+}
+
+.switch-link {
+  color: #B20059;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch-link:hover {
+  text-decoration: underline;
+}
+
+.error-text {
+  color: #D9005B;
+  margin-bottom: 10px;
+}
+
+/* ===========================
+   SCREEN TRANSITION
+=========================== */
+.screen {
+  display: none;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.5s ease, transform 0.4s ease;
+}
+
+.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================
+   LOADER
+=========================== */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #FFF4F8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.pulse {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #D63C84, #B20059);
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.1); opacity: 1; }
+}

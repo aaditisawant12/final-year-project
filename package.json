@@ -1,0 +1,21 @@
+{
+  "name": "humour-detactor",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google-ai/generativelanguage": "^3.5.0",
+    "@google/genai": "^1.29.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "openai": "^6.9.0"
+  },
+  "description": ""
+}

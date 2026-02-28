@@ -1,0 +1,186 @@
+/* --------------------------------------------------
+   GLOBAL THEME (Pink + Cream Premium UI)
+-------------------------------------------------- */
+body {
+  background: #FFF8F5; /* Cream white */
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* --------------------------------------------------
+   PAGE TRANSITIONS (Smooth Fade & Slide)
+-------------------------------------------------- */
+.page {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------
+   NAVBAR (Deep Pink Transparent Glass)
+-------------------------------------------------- */
+nav {
+  background: #B20059 !important; 
+  border-bottom: 3px solid #EFA5C3;
+  box-shadow: 0 4px 15px rgba(178, 0, 89, 0.25);
+}
+
+nav ul li {
+  transition: 0.3s;
+  color: #FFE5EF;
+  font-weight: 500;
+}
+
+nav ul li:hover {
+  color: #FFD4E6;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------
+   AI CARDS (Cream + Soft Pink)
+-------------------------------------------------- */
+.ai-card {
+  background: #FFF3F8;
+  border: 1px solid #EFA5C3;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 5px 25px rgba(178, 0, 89, 0.15);
+  transition: 0.3s ease-in-out;
+}
+
+.ai-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(178, 0, 89, 0.25);
+}
+
+/* --------------------------------------------------
+   BUTTONS (Pink to Magenta Gradient)
+-------------------------------------------------- */
+.btn-ai {
+  background: linear-gradient(135deg, #B20059, #D63C84);
+  color: white;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: 600;
+  width: 100%;
+  transition: 0.25s ease-in-out;
+  box-shadow: 0 4px 12px rgba(214, 60, 132, 0.4);
+}
+
+.btn-ai:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px #D63C84;
+  filter: brightness(1.12);
+}
+
+/* --------------------------------------------------
+   INPUTS / TEXTAREA (Cream Pink UI)
+-------------------------------------------------- */
+textarea,
+input {
+  background: #FFF8F5;
+  border: 1px solid #EFA5C3;
+  border-radius: 10px;
+  color: #333;
+  padding: 10px;
+  transition: 0.25s;
+  resize: none;
+}
+
+textarea:focus,
+input:focus {
+  border: 1px solid #B20059;
+  box-shadow: 0 0 8px #EFA5C3;
+  outline: none;
+}
+
+/* --------------------------------------------------
+   LOADER (Pink Pulse Animation)
+-------------------------------------------------- */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #FFF8F5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.pulse {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #D63C84, #B20059);
+  animation: pulse 1.3s infinite ease-in-out alternate;
+  box-shadow: 0 0 25px #D63C84;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------
+   SMALL HOVER GLOW EFFECT
+-------------------------------------------------- */
+.scroll-glow {
+  transition: 0.3s ease-in-out;
+}
+
+.scroll-glow:hover {
+  filter: drop-shadow(0 0 10px rgba(178, 0, 89, 0.3));
+  transform: scale(1.02);
+}
+
+/* --------------------------------------------------
+   IMAGE DECORATION CIRCLES (Soft Pink Bubbles)
+-------------------------------------------------- */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.75;
+  filter: blur(2px);
+}
+
+.bubble-pink {
+  background: #FFB8D8;
+}
+
+.bubble-dark {
+  background: #B20059;
+}
+
+/* --------------------------------------------------
+   RESPONSIVE FIXES
+-------------------------------------------------- */
+@media (max-width: 768px) {
+  .btn-ai {
+    width: 100%;
+  }
+
+  nav ul {
+    gap: 12px;
+  }
+}

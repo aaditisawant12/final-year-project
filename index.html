@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RumorSense AI – Rumor Detection System</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/index.css" />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+
+  <body class="bg-pink-50 text-gray-800">
+
+    <!-- LOADER -->
+    <div id="loader">
+      <div class="pulse"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="bg-white/70 backdrop-blur-md p-4 flex justify-between items-center sticky top-0 z-50 shadow">
+      <h1 class="text-2xl font-bold text-pink-100">RumorSense AI</h1>
+
+      <ul class="flex gap-6 font-medium text-pink-700">
+        <li class="cursor-pointer hover:text-pink-900" onclick="document.getElementById('home').scrollIntoView()">Home</li>
+        <li class="cursor-pointer hover:text-pink-900" onclick="document.getElementById('ai').scrollIntoView()">AI Info</li>
+        <li class="cursor-pointer hover:text-pink-900" onclick="document.getElementById('about').scrollIntoView()">About Me</li>
+      </ul>
+    </nav>
+
+    <!-- HERO + RUMOR DETECTOR -->
+    <section id="home" class="max-w-6xl mx-auto pt-20 pb-24 px-6 flex flex-col md:flex-row items-center gap-12">
+
+      <!-- LEFT TEXT -->
+
+
+      <div class="flex-1">
+        <h1 class="text-5xl font-bold text-pink-800 leading-tight">
+          Welcome to <br />
+          <span class="text-pink-600">RumorSense AI</span>
+        </h1>
+
+        <p class="mt-4 text-lg text-gray-700">
+          Identify misinformation, false claims, and rumors using intelligent AI analysis.
+          Stay informed. Stay safe.
+        </p>
+
+        <!-- TEXT AREA -->
+        <textarea
+          id="textInput"
+          class="mt-6 w-full p-4 rounded-lg shadow bg-white border-2 border-pink-300 text-gray-900"
+          rows="5"
+          placeholder="Paste text here to analyze rumors..."
+        ></textarea>
+
+        <!-- BUTTON -->
+        <button onclick="detectRumor()" class="btn-ai mt-4 px-6">
+          Detect Rumor
+        </button>
+
+        <!-- RESULT -->
+        <div id="result-box" class="mt-6 hidden">
+          <h3 class="text-xl font-semibold text-pink-800">AI Analysis Result</h3>
+          <div id="badge" class="mt-2"></div>
+          <p id="rumor-type" class="mt-3 text-lg"></p>
+          <p id="reason" class="mt-2"></p>
+        </div>
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="relative flex-1 flex justify-center">
+        <div class="w-80 h-80 rounded-full bg-gradient-to-br from-pink-200 to-pink-400 shadow-xl"></div>
+
+        <img 
+          src="https://cdn-icons-png.flaticon.com/512/4712/4712100.png"
+          class="absolute w-64 top-10 drop-shadow-xl"
+        />
+
+        <div class="absolute w-14 h-14 rounded-full bg-pink-500 bottom-6 right-10 opacity-80"></div>
+        <div class="absolute w-10 h-10 rounded-full bg-pink-300 top-4 left-8 opacity-75"></div>
+      </div>
+    </section>
+
+    <!-- AI INFO SECTION -->
+    <section id="ai" class="py-24 px-6 bg-white">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-14">
+
+        <!-- IMAGE -->
+        <div class="flex-1 relative flex justify-center">
+          <div class="w-80 h-80 bg-gradient-to-br from-pink-200 to-pink-400 rounded-full shadow-xl"></div>
+          <img 
+            src="https://cdn-icons-png.flaticon.com/512/12285/12285452.png
+"
+            class="absolute w-64 top-10 drop-shadow-xl"
+          />
+        </div>
+
+        <!-- TEXT -->
+        <div class="flex-1">
+          <h2 class="text-4xl font-bold text-pink-800">How RumorSense AI Works</h2>
+
+          <p class="mt-4 text-lg text-gray-700">
+            RumorSense AI uses natural language processing to detect:
+          </p>
+
+          <ul class="list-disc mt-4 pl-6 space-y-2 text-gray-700 text-lg">
+            <li>🛑 Fake News — completely false information</li>
+            <li>⚠ Unverified Claims — no proof or confirmation</li>
+            <li>📢 Exaggerated Statements — stretched truth</li>
+            <li>🤥 Misinformation — incorrect facts</li>
+            <li>🔥 Viral Rumors — widely spread claims without evidence</li>
+          </ul>
+
+          <p class="mt-5 text-lg text-gray-700">
+            AI evaluates credibility using logic patterns, emotional tone, context clues,
+            factual structure, and linguistic signatures.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-24 px-6 bg-pink-50">
+      <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-14">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/11606/11606981.png
+"
+             class="w-56 rounded-full shadow-xl">
+
+        <div>
+     <h2 class="text-4xl font-bold text-pink-800">Aaditi Sawant</h2>
+<p class="text-gray-600 font-medium">B.Sc IT Student</p>
+
+<p class="mt-4 text-lg text-gray-700 leading-8">
+  Bscit student with a strong interest in AI and modern technology. 
+  RumorSense AI is my project built to help people identify misinformation easily.
+</p>
+
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <script src="js/index.js"></script>
+  </body>
+</html>
